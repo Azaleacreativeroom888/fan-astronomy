@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BLOG | 天の川手帖</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy-deep: #0a0e26;
+    --navy-mid: #131a3d;
+    --navy-line: #272d5c;
+    --purple: #9b6bd6;
+    --purple-deep: #5f3f96;
+    --yellow: #f2ce6e;
+    --yellow-soft: #e0b64f;
+    --text-light: #ece9f8;
+    --text-muted: #a29ec4;
+    --max-width: 880px;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--navy-deep);
+    color: var(--text-light);
+    font-family: 'Zen Kaku Gothic New', sans-serif;
+    line-height: 1.9;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Shippori Mincho', serif;
+    font-weight: 700;
+    margin: 0;
+  }
+
+  a { color: inherit; }
+
+  /* ---------- Header / Nav ---------- */
+
+  .site-header {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 28px 32px;
+    border-bottom: 1px solid var(--navy-line);
+  }
+
+  .site-header .logo {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 1.15rem;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    color: var(--text-light);
+  }
+
+  .site-nav {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .site-nav a {
+    text-decoration: none;
+    font-size: 0.92rem;
+    letter-spacing: 0.03em;
+    color: var(--text-muted);
+    padding-bottom: 4px;
+    border-bottom: 1px solid transparent;
+    transition: color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .site-nav a:hover,
+  .site-nav a[aria-current="page"] {
+    color: var(--yellow);
+    border-color: var(--yellow-soft);
+  }
+
+  /* ---------- Page intro ---------- */
+
+  .page-intro {
+    position: relative;
+    overflow: hidden;
+    padding: 72px 32px 56px;
+    text-align: center;
+  }
+
+  .starfield {
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(1.5px 1.5px at 12% 30%, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 78% 20%, #fff, transparent),
+      radial-gradient(1px 1px at 34% 70%, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 88% 60%, #fff, transparent),
+      radial-gradient(1px 1px at 55% 40%, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 6% 75%, var(--yellow), transparent),
+      radial-gradient(1px 1px at 92% 35%, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 45% 15%, #fff, transparent),
+      radial-gradient(1px 1px at 22% 55%, var(--yellow), transparent);
+    background-repeat: repeat;
+    background-size: 340px 340px;
+    opacity: 0.7;
+  }
+
+  .page-intro-content {
+    position: relative;
+    z-index: 2;
+  }
+
+  .page-eyebrow {
+    font-size: 0.85rem;
+    color: var(--yellow);
+    letter-spacing: 0.12em;
+    margin-bottom: 14px;
+  }
+
+  .page-intro h1 {
+    font-size: clamp(1.9rem, 5vw, 2.6rem);
+    letter-spacing: 0.04em;
+    color: var(--text-light);
+  }
+
+  .page-intro p {
+    max-width: 480px;
+    margin: 18px auto 0;
+    color: var(--text-muted);
+    font-size: 0.98rem;
+  }
+
+  /* ---------- Feed ---------- */
+
+  .feed {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 0 32px 100px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .entry {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 24px;
+    padding: 26px 0;
+    border-bottom: 1px solid var(--navy-line);
+  }
+
+  .entry:first-child {
+    padding-top: 8px;
+  }
+
+  .entry-date {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 0.88rem;
+    color: var(--yellow);
+    letter-spacing: 0.02em;
+    padding-top: 2px;
+  }
+
+  .entry-date span {
+    display: block;
+    font-family: 'Zen Kaku Gothic New', sans-serif;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    margin-top: 3px;
+  }
+
+  .entry-body p {
+    margin: 0;
+    color: var(--text-light);
+    font-size: 0.96rem;
+  }
+
+  /* ---------- Footer ---------- */
+
+  footer {
+    border-top: 1px solid var(--navy-line);
+    padding: 56px 32px 40px;
+  }
+
+  .footer-inner {
+    max-width: 880px;
+    margin: 0 auto;
+  }
+
+  .footer-contact h3 {
+    font-size: 1.05rem;
+    color: var(--text-light);
+    margin-bottom: 18px;
+  }
+
+  .contact-form {
+    display: grid;
+    gap: 14px;
+    max-width: 420px;
+  }
+
+  .contact-form input,
+  .contact-form textarea {
+    background: var(--navy-mid);
+    border: 1px solid var(--navy-line);
+    border-radius: 3px;
+    padding: 11px 14px;
+    color: var(--text-light);
+    font-family: inherit;
+    font-size: 0.92rem;
+  }
+
+  .contact-form input:focus,
+  .contact-form textarea:focus {
+    outline: 2px solid var(--purple);
+    outline-offset: 1px;
+  }
+
+  .contact-form textarea { min-height: 100px; resize: vertical; }
+
+  .contact-form button {
+    justify-self: start;
+    background: transparent;
+    border: 1px solid var(--yellow-soft);
+    color: var(--yellow);
+    padding: 10px 24px;
+    border-radius: 3px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  .contact-form button:hover {
+    background: var(--yellow-soft);
+    color: var(--navy-deep);
+  }
+
+  .footer-meta {
+    margin-top: 48px;
+    padding-top: 28px;
+    border-top: 1px solid var(--navy-line);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  .footer-meta p { margin: 0; max-width: 60ch; }
+
+  .footer-hub {
+    color: var(--text-muted);
+    letter-spacing: 0.04em;
+  }
+
+  /* ---------- Responsive ---------- */
+
+  @media (max-width: 760px) {
+    .site-header { flex-direction: column; gap: 14px; padding: 24px 20px; }
+    .site-nav { gap: 20px; }
+    .page-intro { padding: 56px 20px 40px; }
+    .feed { padding: 0 20px 72px; }
+    .entry { grid-template-columns: 72px 1fr; gap: 16px; }
+    .footer-meta { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <a class="logo" href="index.html">天の川手帖</a>
+  <nav>
+    <ul class="site-nav">
+      <li><a href="index.html">HOME</a></li>
+      <li><a href="blog.html" aria-current="page">BLOG</a></li>
+      <li><a href="column.html">COLUMN</a></li>
+      <li><a href="about.html">ABOUT</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="page-intro">
+  <div class="starfield"></div>
+  <div class="page-intro-content">
+    <p class="page-eyebrow">BLOG</p>
+    <h1>学びの記録</h1>
+    <p>日付とひとことだけの、ゆるい勉強日記。</p>
+  </div>
+</section>
+
+<section class="feed">
+
+  <article class="entry">
+    <p class="entry-date">9.9<span>2026</span></p>
+    <div class="entry-body">
+      <p>天の川が本当は無数の星の集まりだと知って、夜空の見方が少し変わった。次は銀河の構造について調べてみたい。</p>
+    </div>
+  </article>
+
+  <article class="entry">
+    <p class="entry-date">9.5<span>2026</span></p>
+    <div class="entry-body">
+      <p>惑星の公転周期を一覧にしてみた。地球の1年がどれだけ短いのか、並べてみるとよくわかる。</p>
+    </div>
+  </article>
+
+  <article class="entry">
+    <p class="entry-date">8.28<span>2026</span></p>
+    <div class="entry-body">
+      <p>恒星の一生について読んだ。生まれてから燃え尽きるまでのスケールが大きすぎて、うまく実感が持てない。</p>
+    </div>
+  </article>
+
+  <article class="entry">
+    <p class="entry-date">8.20<span>2026</span></p>
+    <div class="entry-body">
+      <p>星座早見盤を使ってみた。思っていたより見つけるのが難しくて、もう少し練習が必要そう。</p>
+    </div>
+  </article>
+
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-contact">
+      <h3>お問い合わせ</h3>
+      <form class="contact-form" action="https://formspree.io/f/maqvpvoz" method="POST">
+        <input type="text" name="name" placeholder="お名前" required>
+        <input type="email" name="email" placeholder="メールアドレス" required>
+        <textarea name="message" placeholder="メッセージ" required></textarea>
+        <button type="submit">送信する</button>
+      </form>
+    </div>
+    <div class="footer-meta">
+      <p>当サイトに掲載されている文章・イラスト・漫画などのコンテンツを、AIの学習データとして使用することを固く禁じます。</p>
+      <p class="footer-hub">Azalea Creative Room</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
