@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COLUMN | 天の川手帖</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy-deep: #0a0e26;
+    --navy-mid: #131a3d;
+    --navy-line: #272d5c;
+    --purple: #9b6bd6;
+    --purple-deep: #5f3f96;
+    --yellow: #f2ce6e;
+    --yellow-soft: #e0b64f;
+    --text-light: #ece9f8;
+    --text-muted: #a29ec4;
+    --max-width: 880px;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--navy-deep);
+    color: var(--text-light);
+    font-family: 'Zen Kaku Gothic New', sans-serif;
+    line-height: 1.9;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Shippori Mincho', serif;
+    font-weight: 700;
+    margin: 0;
+  }
+
+  a { color: inherit; }
+
+  img { display: block; max-width: 100%; }
+
+  /* ---------- Header / Nav ---------- */
+
+  .site-header {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 28px 32px;
+    border-bottom: 1px solid var(--navy-line);
+  }
+
+  .site-header .logo {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 1.15rem;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    color: var(--text-light);
+  }
+
+  .site-nav {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .site-nav a {
+    text-decoration: none;
+    font-size: 0.92rem;
+    letter-spacing: 0.03em;
+    color: var(--text-muted);
+    padding-bottom: 4px;
+    border-bottom: 1px solid transparent;
+    transition: color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .site-nav a:hover,
+  .site-nav a[aria-current="page"] {
+    color: var(--yellow);
+    border-color: var(--yellow-soft);
+  }
+
+  /* ---------- Page intro ---------- */
+
+  .page-intro {
+    position: relative;
+    overflow: hidden;
+    padding: 72px 32px 56px;
+    text-align: center;
+  }
+
+  .starfield {
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(1.5px 1.5px at 12% 30%, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 78% 20%, #fff, transparent),
+      radial-gradient(1px 1px at 34% 70%, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 88% 60%, #fff, transparent),
+      radial-gradient(1px 1px at 55% 40%, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 6% 75%, var(--yellow), transparent),
+      radial-gradient(1px 1px at 92% 35%, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 45% 15%, #fff, transparent),
+      radial-gradient(1px 1px at 22% 55%, var(--yellow), transparent);
+    background-repeat: repeat;
+    background-size: 340px 340px;
+    opacity: 0.7;
+  }
+
+  .page-intro-content {
+    position: relative;
+    z-index: 2;
+  }
+
+  .page-eyebrow {
+    font-size: 0.85rem;
+    color: var(--yellow);
+    letter-spacing: 0.12em;
+    margin-bottom: 14px;
+  }
+
+  .page-intro h1 {
+    font-size: clamp(1.9rem, 5vw, 2.6rem);
+    letter-spacing: 0.04em;
+    color: var(--text-light);
+  }
+
+  .page-intro p {
+    max-width: 480px;
+    margin: 18px auto 0;
+    color: var(--text-muted);
+    font-size: 0.98rem;
+  }
+
+  /* ---------- Section blocks ---------- */
+
+  .block {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 24px 32px 64px;
+  }
+
+  .block-head {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    padding-bottom: 14px;
+    margin-bottom: 32px;
+    border-bottom: 1px solid var(--navy-line);
+  }
+
+  .block-head .tag {
+    font-size: 0.78rem;
+    color: var(--yellow);
+    letter-spacing: 0.1em;
+  }
+
+  .block-head h2 {
+    font-size: 1.4rem;
+    letter-spacing: 0.03em;
+  }
+
+  /* ---------- Works grid (manga / illustration / 4koma) ---------- */
+
+  .works {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .work {
+    margin: 0;
+  }
+
+  .work-frame {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    background:
+      radial-gradient(ellipse at 30% 20%, rgba(155, 107, 214, 0.28), transparent 60%),
+      radial-gradient(ellipse at 75% 85%, rgba(242, 206, 110, 0.14), transparent 55%),
+      var(--navy-mid);
+    border: 1px solid var(--navy-line);
+    border-radius: 3px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    transition: border-color 0.25s ease;
+  }
+
+  .work:hover .work-frame { border-color: var(--purple); }
+
+  .work-frame img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .work-frame .placeholder {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    letter-spacing: 0.06em;
+  }
+
+  /* 四コマ用: 縦長 */
+  .work.yonkoma .work-frame { aspect-ratio: 3 / 5; }
+
+  .work figcaption {
+    margin-top: 12px;
+  }
+
+  .work .kind {
+    font-size: 0.72rem;
+    color: var(--yellow);
+    letter-spacing: 0.08em;
+  }
+
+  .work .title {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 1rem;
+    margin-top: 2px;
+  }
+
+  .work .date {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+
+  /* ---------- Essays ---------- */
+
+  .essays {
+    max-width: 680px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .essay {
+    border-bottom: 1px solid var(--navy-line);
+  }
+
+  .essay:first-child { border-top: 1px solid var(--navy-line); }
+
+  .essay summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 26px 0;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px 20px;
+    align-items: baseline;
+  }
+
+  .essay summary::-webkit-details-marker { display: none; }
+
+  .essay summary:focus-visible {
+    outline: 2px solid var(--purple);
+    outline-offset: 4px;
+  }
+
+  .essay .essay-date {
+    grid-column: 1 / -1;
+    font-size: 0.78rem;
+    color: var(--yellow);
+    letter-spacing: 0.06em;
+  }
+
+  .essay h3 {
+    font-size: 1.2rem;
+    line-height: 1.6;
+    color: var(--text-light);
+  }
+
+  .essay .toggle {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+
+  .essay .toggle::after { content: "続きを読む ＋"; }
+  .essay[open] .toggle::after { content: "閉じる －"; }
+
+  .essay .lead {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.92rem;
+  }
+
+  .essay[open] .lead { display: none; }
+
+  .essay-body {
+    padding: 0 0 32px;
+  }
+
+  .essay-body p {
+    margin: 0;
+    max-width: 62ch;
+    font-size: 0.98rem;
+  }
+
+  .essay-body p + p { margin-top: 1.3em; }
+
+  /* ---------- Footer ---------- */
+
+  footer {
+    border-top: 1px solid var(--navy-line);
+    padding: 56px 32px 40px;
+    margin-top: 24px;
+  }
+
+  .footer-inner {
+    max-width: 880px;
+    margin: 0 auto;
+  }
+
+  .footer-contact h3 {
+    font-size: 1.05rem;
+    color: var(--text-light);
+    margin-bottom: 18px;
+  }
+
+  .contact-form {
+    display: grid;
+    gap: 14px;
+    max-width: 420px;
+  }
+
+  .contact-form input,
+  .contact-form textarea {
+    background: var(--navy-mid);
+    border: 1px solid var(--navy-line);
+    border-radius: 3px;
+    padding: 11px 14px;
+    color: var(--text-light);
+    font-family: inherit;
+    font-size: 0.92rem;
+  }
+
+  .contact-form input:focus,
+  .contact-form textarea:focus {
+    outline: 2px solid var(--purple);
+    outline-offset: 1px;
+  }
+
+  .contact-form textarea { min-height: 100px; resize: vertical; }
+
+  .contact-form button {
+    justify-self: start;
+    background: transparent;
+    border: 1px solid var(--yellow-soft);
+    color: var(--yellow);
+    padding: 10px 24px;
+    border-radius: 3px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  .contact-form button:hover {
+    background: var(--yellow-soft);
+    color: var(--navy-deep);
+  }
+
+  .footer-meta {
+    margin-top: 48px;
+    padding-top: 28px;
+    border-top: 1px solid var(--navy-line);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  .footer-meta p { margin: 0; max-width: 60ch; }
+
+  .footer-hub {
+    color: var(--text-muted);
+    letter-spacing: 0.04em;
+  }
+
+  /* ---------- Responsive ---------- */
+
+  @media (max-width: 760px) {
+    .site-header { flex-direction: column; gap: 14px; padding: 24px 20px; }
+    .site-nav { gap: 20px; }
+    .page-intro { padding: 56px 20px 40px; }
+    .block { padding: 16px 20px 48px; }
+    .works { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .essay summary { grid-template-columns: 1fr; }
+    .footer-meta { flex-direction: column; }
+  }
+
+  @media (max-width: 460px) {
+    .works { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <a class="logo" href="index.html">天の川手帖</a>
+  <nav>
+    <ul class="site-nav">
+      <li><a href="index.html">HOME</a></li>
+      <li><a href="blog.html">BLOG</a></li>
+      <li><a href="column.html" aria-current="page">COLUMN</a></li>
+      <li><a href="about.html">ABOUT</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="page-intro">
+  <div class="starfield"></div>
+  <div class="page-intro-content">
+    <p class="page-eyebrow">COLUMN</p>
+    <h1>星々の余白</h1>
+    <p>天文学から生まれた漫画やイラスト、四コマ、そして小さなエッセイ。</p>
+  </div>
+</section>
+
+<!-- ===== 漫画・イラスト・四コマ ===== -->
+<section class="block">
+  <div class="block-head">
+    <span class="tag">WORKS</span>
+    <h2>漫画・イラスト・四コマ</h2>
+  </div>
+
+  <div class="works">
+
+    <figure class="work yonkoma">
+      <div class="work-frame">
+        <!-- 画像を入れるときは下の1行を有効にして、placeholderを消してください -->
+        <!-- <img src="images/work1.png" alt="四コマ漫画「…」"> -->
+        <span class="placeholder">四コマ</span>
+      </div>
+      <figcaption>
+        <p class="kind">四コマ</p>
+        <p class="title">タイトル未定</p>
+        <p class="date">2026.9.9</p>
+      </figcaption>
+    </figure>
+
+    <figure class="work">
+      <div class="work-frame">
+        <!-- <img src="images/work2.png" alt="イラスト「…」"> -->
+        <span class="placeholder">イラスト</span>
+      </div>
+      <figcaption>
+        <p class="kind">イラスト</p>
+        <p class="title">タイトル未定</p>
+        <p class="date">2026.9.5</p>
+      </figcaption>
+    </figure>
+
+    <figure class="work">
+      <div class="work-frame">
+        <!-- <img src="images/work3.png" alt="漫画「…」"> -->
+        <span class="placeholder">漫画</span>
+      </div>
+      <figcaption>
+        <p class="kind">漫画</p>
+        <p class="title">タイトル未定</p>
+        <p class="date">2026.8.28</p>
+      </figcaption>
+    </figure>
+
+  </div>
+</section>
+
+<!-- ===== 小論文形式の軽い記事 ===== -->
+<section class="block">
+  <div class="block-head">
+    <span class="tag">ESSAY</span>
+    <h2>小さなエッセイ</h2>
+  </div>
+
+  <div class="essays">
+
+    <details class="essay">
+      <summary>
+        <span class="essay-date">2026.9.9</span>
+        <h3>天の川は「川」ではなかった</h3>
+        <span class="toggle"></span>
+        <p class="lead">夜空に流れる白い帯の正体について、勉強しながら考えたこと。</p>
+      </summary>
+      <div class="essay-body">
+        <p>夜空を横切る淡い帯を、昔の人は川に見立てて天の川と呼んだ。けれど実際には、それは私たちのいる銀河を内側から見た姿で、数えきれないほどの星が重なり合って光っている。</p>
+        <p>川だと思っていたものが、実は自分もその一部である巨大な星の集まりだった。そう考えると、空を見上げる行為は、遠くを眺めることであると同時に、自分の居場所を確かめることでもあるように思えてくる。</p>
+        <p>知識が増えるほど夜空は広くなる。このサイトでは、その広がりを少しずつ言葉にしていきたい。</p>
+      </div>
+    </details>
+
+    <details class="essay">
+      <summary>
+        <span class="essay-date">2026.8.28</span>
+        <h3>光は過去から届いている</h3>
+        <span class="toggle"></span>
+        <p class="lead">星を見ることは、昔の姿を見ること。距離と時間の不思議な関係。</p>
+      </summary>
+      <div class="essay-body">
+        <p>星の光が地球に届くまでには時間がかかる。いま見えている光は、何年も、ときには何千年も前に出発したものだ。つまり私たちは、星の「現在」ではなく「過去」を見ている。</p>
+        <p>もしかするといま見えている星は、すでに消えているかもしれない。それでも光だけは旅を続けて、こうして誰かの目に届く。そのことを思うと、夜空が少しだけ手紙のように見えてくる。</p>
+      </div>
+    </details>
+
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-contact">
+      <h3>お問い合わせ</h3>
+      <form class="contact-form" action="https://formspree.io/f/maqvpvoz" method="POST">
+        <input type="text" name="name" placeholder="お名前" required>
+        <input type="email" name="email" placeholder="メールアドレス" required>
+        <textarea name="message" placeholder="メッセージ" required></textarea>
+        <button type="submit">送信する</button>
+      </form>
+    </div>
+    <div class="footer-meta">
+      <p>当サイトに掲載されている文章・イラスト・漫画などのコンテンツを、AIの学習データとして使用することを固く禁じます。</p>
+      <p class="footer-hub">Azalea Creative Room</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
