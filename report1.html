@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>星座一覧メモ | 天の川手帖</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy-deep: #0a0e26;
+    --navy-mid: #131a3d;
+    --navy-line: #272d5c;
+    --purple: #9b6bd6;
+    --purple-deep: #5f3f96;
+    --yellow: #f2ce6e;
+    --yellow-soft: #e0b64f;
+    --text-light: #ece9f8;
+    --text-muted: #a29ec4;
+
+    /* 季節タグの色 */
+    --spring: #e7a6d8;
+    --summer: #f2ce6e;
+    --autumn: #eaa56f;
+    --winter: #8fb8f0;
+    --all: #b9b4d6;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--navy-deep);
+    color: var(--text-light);
+    font-family: 'Zen Kaku Gothic New', sans-serif;
+    line-height: 1.9;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Shippori Mincho', serif;
+    font-weight: 700;
+    margin: 0;
+  }
+
+  a { color: inherit; }
+
+  /* ---------- Header / Nav ---------- */
+
+  .site-header {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 28px 32px;
+    border-bottom: 1px solid var(--navy-line);
+  }
+
+  .site-header .logo {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 1.15rem;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    color: var(--text-light);
+  }
+
+  .site-nav {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .site-nav a {
+    text-decoration: none;
+    font-size: 0.92rem;
+    letter-spacing: 0.03em;
+    color: var(--text-muted);
+    padding-bottom: 4px;
+    border-bottom: 1px solid transparent;
+    transition: color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .site-nav a:hover,
+  .site-nav a[aria-current="page"] {
+    color: var(--yellow);
+    border-color: var(--yellow-soft);
+  }
+
+  /* ---------- Page intro ---------- */
+
+  .page-intro {
+    position: relative;
+    overflow: hidden;
+    padding: 72px 32px 48px;
+    text-align: center;
+  }
+
+  .starfield {
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(1.5px 1.5px at 12% 30%, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 78% 20%, #fff, transparent),
+      radial-gradient(1px 1px at 34% 70%, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 88% 60%, #fff, transparent),
+      radial-gradient(1px 1px at 55% 40%, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 6% 75%, var(--yellow), transparent),
+      radial-gradient(1px 1px at 92% 35%, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 45% 15%, #fff, transparent),
+      radial-gradient(1px 1px at 22% 55%, var(--yellow), transparent);
+    background-repeat: repeat;
+    background-size: 340px 340px;
+    opacity: 0.7;
+  }
+
+  .page-intro-content { position: relative; z-index: 2; }
+
+  .page-eyebrow {
+    font-size: 0.85rem;
+    color: var(--yellow);
+    letter-spacing: 0.12em;
+    margin: 0 0 14px;
+  }
+
+  .page-intro h1 {
+    font-size: clamp(1.9rem, 5vw, 2.6rem);
+    letter-spacing: 0.04em;
+  }
+
+  .page-intro p.lead {
+    max-width: 520px;
+    margin: 18px auto 0;
+    color: var(--text-muted);
+    font-size: 0.98rem;
+  }
+
+  /* ---------- Main ---------- */
+
+  .main-wrap {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 8px 32px 72px;
+  }
+
+  .back-link {
+    display: inline-block;
+    margin-bottom: 28px;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    transition: color 0.2s ease;
+  }
+
+  .back-link:hover { color: var(--yellow); }
+
+  /* ---------- Filters ---------- */
+
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .filter-btn {
+    padding: 7px 18px;
+    background: transparent;
+    border: 1px solid var(--navy-line);
+    border-radius: 999px;
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 0.86rem;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+  }
+
+  .filter-btn:hover { border-color: var(--purple); color: var(--text-light); }
+
+  .filter-btn:focus-visible {
+    outline: 2px solid var(--purple);
+    outline-offset: 2px;
+  }
+
+  .filter-btn[aria-pressed="true"] {
+    background: var(--yellow-soft);
+    border-color: var(--yellow-soft);
+    color: var(--navy-deep);
+    font-weight: 700;
+  }
+
+  .meta-line {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 20px;
+    margin: 0 0 18px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  .meta-line p { margin: 0; }
+
+  /* ---------- Table ---------- */
+
+  .table-wrap {
+    border: 1px solid var(--navy-line);
+    border-radius: 4px;
+    background: var(--navy-mid);
+    overflow: hidden;
+  }
+
+  table.const-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .const-table thead th {
+    padding: 14px 20px;
+    text-align: left;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    color: var(--yellow);
+    background: rgba(155, 107, 214, 0.1);
+    border-bottom: 1px solid var(--navy-line);
+  }
+
+  .const-table tbody tr + tr { border-top: 1px solid var(--navy-line); }
+
+  .const-table tbody tr:hover { background: rgba(155, 107, 214, 0.07); }
+
+  .const-table tbody tr[hidden] { display: none; }
+
+  .const-table td,
+  .const-table tbody th {
+    padding: 18px 20px;
+    vertical-align: top;
+    text-align: left;
+    font-weight: 400;
+  }
+
+  .c-name { width: 24%; }
+  .c-season { width: 14%; white-space: nowrap; }
+
+  .name {
+    display: block;
+    font-family: 'Shippori Mincho', serif;
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: var(--text-light);
+    line-height: 1.5;
+  }
+
+  .badge {
+    display: inline-block;
+    margin-top: 4px;
+    padding: 0 8px;
+    font-size: 0.68rem;
+    line-height: 1.7;
+    letter-spacing: 0.04em;
+    color: var(--purple);
+    border: 1px solid var(--purple-deep);
+    border-radius: 3px;
+  }
+
+  .season {
+    display: inline-block;
+    padding: 1px 12px;
+    font-size: 0.82rem;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+  }
+
+  .s-spring { color: var(--spring); }
+  .s-summer { color: var(--summer); }
+  .s-autumn { color: var(--autumn); }
+  .s-winter { color: var(--winter); }
+  .s-all    { color: var(--all); }
+
+  .c-desc {
+    font-size: 0.92rem;
+    color: var(--text-light);
+    line-height: 1.85;
+  }
+
+  .empty-note {
+    display: none;
+    padding: 32px 20px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+
+  /* ---------- Footer ---------- */
+
+  footer {
+    border-top: 1px solid var(--navy-line);
+    padding: 36px 32px 40px;
+  }
+
+  .footer-inner {
+    max-width: 880px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  .footer-inner p { margin: 0; max-width: 60ch; }
+
+  .footer-hub { letter-spacing: 0.04em; }
+
+  /* ---------- Responsive ---------- */
+
+  @media (max-width: 760px) {
+    .site-header { flex-direction: column; gap: 14px; padding: 24px 20px; }
+    .site-nav { gap: 20px; }
+    .page-intro { padding: 56px 20px 36px; }
+    .main-wrap { padding: 8px 20px 56px; }
+
+    /* 表をカード形式に */
+    .const-table thead { display: none; }
+
+    .const-table,
+    .const-table tbody,
+    .const-table tr { display: block; width: 100%; }
+
+    .const-table tbody tr {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 6px 14px;
+      padding: 18px 18px 20px;
+    }
+
+    .const-table tbody tr[hidden] { display: none; }
+
+    .const-table td,
+    .const-table tbody th {
+      display: block;
+      width: auto;
+      padding: 0;
+    }
+
+    .c-name { grid-column: 1; grid-row: 1; width: auto; }
+    .c-season { grid-column: 2; grid-row: 1; width: auto; align-self: start; }
+    .c-desc { grid-column: 1 / -1; grid-row: 2; }
+
+    .footer-inner { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <a class="logo" href="index.html">天の川手帖</a>
+  <nav>
+    <ul class="site-nav">
+      <li><a href="index.html">HOME</a></li>
+      <li><a href="blog.html">BLOG</a></li>
+      <li><a href="column.html" aria-current="page">COLUMN</a></li>
+      <li><a href="about.html">ABOUT</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="page-intro">
+  <div class="starfield"></div>
+  <div class="page-intro-content">
+    <p class="page-eyebrow">REPORT 1</p>
+    <h1>星座一覧メモ</h1>
+    <p class="lead">星座の名前と、見える季節、ひとこと解説のメモ。少しずつ増やしていきます。</p>
+  </div>
+</section>
+
+<main class="main-wrap">
+
+  <a class="back-link" href="column.html">← COLUMNに戻る</a>
+
+  <div class="filters" role="group" aria-label="見える季節で絞り込み">
+    <button class="filter-btn" type="button" data-filter="all-items" aria-pressed="true">すべて</button>
+    <button class="filter-btn" type="button" data-filter="spring" aria-pressed="false">春</button>
+    <button class="filter-btn" type="button" data-filter="summer" aria-pressed="false">夏</button>
+    <button class="filter-btn" type="button" data-filter="autumn" aria-pressed="false">秋</button>
+    <button class="filter-btn" type="button" data-filter="winter" aria-pressed="false">冬</button>
+    <button class="filter-btn" type="button" data-filter="all" aria-pressed="false">一年中</button>
+  </div>
+
+  <div class="meta-line">
+    <p>見える季節は、日本で夜に見つけやすい時期の目安です。</p>
+    <p aria-live="polite"><span id="count">31</span> 件を表示中</p>
+  </div>
+
+  <div class="table-wrap">
+    <table class="const-table">
+      <thead>
+        <tr>
+          <th scope="col">星座の名前</th>
+          <th scope="col">見える季節</th>
+          <th scope="col">解説</th>
+        </tr>
+      </thead>
+      <tbody id="rows">
+      <tr data-season="spring">
+        <th scope="row" class="c-name"><span class="name">かに座</span><span class="badge">黄道十二星座</span></th>
+        <td class="c-season"><span class="season s-spring">春</span></td>
+        <td class="c-desc">暗い星ばかりで見つけにくい星座。中にあるプレセペ星団（M44）は、空の暗い場所なら肉眼でもぼんやり見える。</td>
+      </tr>
+      <tr data-season="spring">
+        <th scope="row" class="c-name"><span class="name">しし座</span><span class="badge">黄道十二星座</span></th>
+        <td class="c-season"><span class="season s-spring">春</span></td>
+        <td class="c-desc">一等星レグルスと、はてなマークを裏返したような「ししの大鎌」が目印。春の夜空でいちばん見つけやすい星座のひとつ。</td>
+      </tr>
+      <tr data-season="spring">
+        <th scope="row" class="c-name"><span class="name">おとめ座</span><span class="badge">黄道十二星座</span></th>
+        <td class="c-season"><span class="season s-spring">春</span></td>
+        <td class="c-desc">青白い一等星スピカをもつ大きな星座。スピカは、うしかい座のアルクトゥルスとともに「春の大曲線」の終点になる。</td>
+      </tr>
+      <tr data-season="spring">
+        <th scope="row" class="c-name"><span class="name">うしかい座</span></th>
+        <td class="c-season"><span class="season s-spring">春</span></td>
+        <td class="c-desc">オレンジ色の一等星アルクトゥルスが目印。北斗七星の柄のカーブをのばしていくと、この星にたどり着く。</td>
+      </tr>
+      <tr data-season="spring">
+        <th scope="row" class="c-name"><span class="name">おおぐま座</span></th>
+        <td class="c-season"><span class="season s-spring">春</span></td>
+        <td class="c-desc">北斗七星を含む大きな星座。春にいちばん高く見える。北斗七星の先端の2つの星から、北極星を探すこともできる。</td>
+      </tr>
+      <tr data-season="spring">
+        <th scope="row" class="c-name"><span class="name">からす座</span></th>
+        <td class="c-season"><span class="season s-spring">春</span></td>
+        <td class="c-desc">小さな四角形の星座。おとめ座のスピカの近くにあり、春の南の低い空で探すと見つかる。</td>
+      </tr>
+      <tr data-season="summer">
+        <th scope="row" class="c-name"><span class="name">てんびん座</span><span class="badge">黄道十二星座</span></th>
+        <td class="c-season"><span class="season s-summer">夏</span></td>
+        <td class="c-desc">初夏に南の空に見える。明るい星が少なく、黄道十二星座のなかでは地味めな星座。</td>
+      </tr>
+      <tr data-season="summer">
+        <th scope="row" class="c-name"><span class="name">さそり座</span><span class="badge">黄道十二星座</span></th>
+        <td class="c-season"><span class="season s-summer">夏</span></td>
+        <td class="c-desc">赤い一等星アンタレスと、大きなS字のカーブが目印。夏の南の低い空で、見ごたえのある星座。</td>
+      </tr>
+      <tr data-season="summer">
+        <th scope="row" class="c-name"><span class="name">いて座</span><span class="badge">黄道十二星座</span></th>
+        <td class="c-season"><span class="season s-summer">夏</span></td>
+        <td class="c-desc">天の川の中心の方向にある。ひしゃくの形に並ぶ「南斗六星」が目印で、日本では南の低い空に見える。</td>
+      </tr>
+      <tr data-season="summer">
+        <th scope="row" class="c-name"><span class="name">へびつかい座</span></th>
+        <td class="c-season"><span class="season s-summer">夏</span></td>
+        <td class="c-desc">大きな星座で、黄道が通っている。そのため、十二星座に加えて「13番目の星座」と呼ばれることもある。</td>
+      </tr>
+      <tr data-season="summer">
+        <th scope="row" class="c-name"><span class="name">ヘルクレス座</span></th>
+        <td class="c-season"><span class="season s-summer">夏</span></td>
+        <td class="c-desc">球状星団M13が有名。暗い場所なら、双眼鏡でぼんやりとした丸い光として見える。</td>
+      </tr>
+      <tr data-season="summer">
+        <th scope="row" class="c-name"><span class="name">こと座</span></th>
+        <td class="c-season"><span class="season s-summer">夏</span></td>
+        <td class="c-desc">一等星ベガ（織姫星）をもつ小さな星座。夏の大三角のひとつで、七夕の物語でもおなじみ。</td>
+      </tr>
+      <tr data-season="summer">
+        <th scope="row" class="c-name"><span class="name">わし座</span></th>
+        <td class="c-season"><span class="season s-summer">夏</span></td>
+        <td class="c-desc">一等星アルタイル（彦星）が目印。ベガ、デネブとともに「夏の大三角」を作る。</td>
+      </tr>
+      <tr data-season="summer">
+        <th scope="row" class="c-name"><span class="name">はくちょう座</span></th>
+        <td class="c-season"><span class="season s-summer">夏</span></td>
+        <td class="c-desc">一等星デネブをもち、天の川のなかに大きな十字の形を描く。「北十字」とも呼ばれる。</td>
+      </tr>
+      <tr data-season="autumn">
+        <th scope="row" class="c-name"><span class="name">やぎ座</span><span class="badge">黄道十二星座</span></th>
+        <td class="c-season"><span class="season s-autumn">秋</span></td>
+        <td class="c-desc">逆三角形のような形に見える。秋の南の空の、低めの位置にある。</td>
+      </tr>
+      <tr data-season="autumn">
+        <th scope="row" class="c-name"><span class="name">みずがめ座</span><span class="badge">黄道十二星座</span></th>
+        <td class="c-season"><span class="season s-autumn">秋</span></td>
+        <td class="c-desc">水がめから水を注ぐ姿にたとえられる。明るい星が少なく、秋の南の空で探しにくい星座。</td>
+      </tr>
+      <tr data-season="autumn">
+        <th scope="row" class="c-name"><span class="name">うお座</span><span class="badge">黄道十二星座</span></th>
+        <td class="c-season"><span class="season s-autumn">秋</span></td>
+        <td class="c-desc">2匹の魚がリボンでつながれた形。現在の春分点（春分の日に太陽がある位置）はこの星座の中にある。</td>
+      </tr>
+      <tr data-season="autumn">
+        <th scope="row" class="c-name"><span class="name">おひつじ座</span><span class="badge">黄道十二星座</span></th>
+        <td class="c-season"><span class="season s-autumn">秋</span></td>
+        <td class="c-desc">明るい星は少ないが、ならんだ3つの星が目印。秋の終わりから冬にかけて、見やすくなる。</td>
+      </tr>
+      <tr data-season="autumn">
+        <th scope="row" class="c-name"><span class="name">ペガスス座</span></th>
+        <td class="c-season"><span class="season s-autumn">秋</span></td>
+        <td class="c-desc">「秋の四辺形」と呼ばれる大きな四角形が目印。秋の星空を探すときの手がかりになる。</td>
+      </tr>
+      <tr data-season="autumn">
+        <th scope="row" class="c-name"><span class="name">アンドロメダ座</span></th>
+        <td class="c-season"><span class="season s-autumn">秋</span></td>
+        <td class="c-desc">アンドロメダ銀河（M31）で有名。約250万光年はなれていて、暗い空なら肉眼でもぼんやりと見える。</td>
+      </tr>
+      <tr data-season="autumn">
+        <th scope="row" class="c-name"><span class="name">みなみのうお座</span></th>
+        <td class="c-season"><span class="season s-autumn">秋</span></td>
+        <td class="c-desc">一等星フォーマルハウトをもつ。秋の南の低い空で目立つ明るい星がこれだけなので「秋のひとつ星」と呼ばれる。</td>
+      </tr>
+      <tr data-season="autumn">
+        <th scope="row" class="c-name"><span class="name">くじら座</span></th>
+        <td class="c-season"><span class="season s-autumn">秋</span></td>
+        <td class="c-desc">大きな星座。ミラという明るさが大きく変わる星（変光星）があることで知られる。</td>
+      </tr>
+      <tr data-season="winter">
+        <th scope="row" class="c-name"><span class="name">おうし座</span><span class="badge">黄道十二星座</span></th>
+        <td class="c-season"><span class="season s-winter">冬</span></td>
+        <td class="c-desc">赤く光る一等星アルデバランが目印。「すばる」（プレアデス星団）とヒアデス星団という2つの星団を含む。</td>
+      </tr>
+      <tr data-season="winter">
+        <th scope="row" class="c-name"><span class="name">ふたご座</span><span class="badge">黄道十二星座</span></th>
+        <td class="c-season"><span class="season s-winter">冬</span></td>
+        <td class="c-desc">仲よく並んだ2つの明るい星、カストルとポルックスが「双子の頭」にあたる。</td>
+      </tr>
+      <tr data-season="winter">
+        <th scope="row" class="c-name"><span class="name">ぎょしゃ座</span></th>
+        <td class="c-season"><span class="season s-winter">冬</span></td>
+        <td class="c-desc">一等星カペラをもつ、五角形の星座。冬の夜空では、ほぼ真上近くに高く見える。</td>
+      </tr>
+      <tr data-season="winter">
+        <th scope="row" class="c-name"><span class="name">オリオン座</span></th>
+        <td class="c-season"><span class="season s-winter">冬</span></td>
+        <td class="c-desc">3つ並んだ「三つ星」が目印で、冬の夜空でいちばん見つけやすい。赤いベテルギウスと青白いリゲルという、色の違う2つの一等星をもつ。</td>
+      </tr>
+      <tr data-season="winter">
+        <th scope="row" class="c-name"><span class="name">おおいぬ座</span></th>
+        <td class="c-season"><span class="season s-winter">冬</span></td>
+        <td class="c-desc">全天でいちばん明るい恒星シリウスをもつ。オリオン座の三つ星を斜め下にのばしていくと見つかる。</td>
+      </tr>
+      <tr data-season="winter">
+        <th scope="row" class="c-name"><span class="name">こいぬ座</span></th>
+        <td class="c-season"><span class="season s-winter">冬</span></td>
+        <td class="c-desc">明るい星プロキオンが目立つ小さな星座。シリウス、ベテルギウスと「冬の大三角」を作る。</td>
+      </tr>
+      <tr data-season="all">
+        <th scope="row" class="c-name"><span class="name">こぐま座</span></th>
+        <td class="c-season"><span class="season s-all">一年中</span></td>
+        <td class="c-desc">北極星（ポラリス）をもつ。北極星はほぼ真北の空にあって動かないので、方角を知る目印になる。</td>
+      </tr>
+      <tr data-season="all">
+        <th scope="row" class="c-name"><span class="name">カシオペヤ座</span></th>
+        <td class="c-season"><span class="season s-all">一年中</span></td>
+        <td class="c-desc">アルファベットのWの形に並ぶ5つの星が目印。北の空にあり、北極星を探すときの目印にもなる。</td>
+      </tr>
+      <tr data-season="all">
+        <th scope="row" class="c-name"><span class="name">ケフェウス座</span></th>
+        <td class="c-season"><span class="season s-all">一年中</span></td>
+        <td class="c-desc">家の形に見える五角形の星座。北の空にあり、カシオペヤ座のとなりで探すと見つけやすい。</td>
+      </tr>
+      </tbody>
+    </table>
+    <p class="empty-note" id="empty">該当する星座はまだありません。</p>
+  </div>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <p>当サイトに掲載されている画像・文章・作品について、AI学習への利用、トレース（トレパク）、無断転載・転載、二次利用を禁止します。</p>
+    <p class="footer-hub">Azalea Creative Room</p>
+  </div>
+</footer>
+
+<script>
+  // 季節ボタンで絞り込み
+  (function () {
+    var buttons = document.querySelectorAll('.filter-btn');
+    var rows = document.querySelectorAll('#rows tr');
+    var countEl = document.getElementById('count');
+    var emptyEl = document.getElementById('empty');
+
+    function apply(filter) {
+      var shown = 0;
+      rows.forEach(function (row) {
+        var match = filter === 'all-items' || row.getAttribute('data-season') === filter;
+        row.hidden = !match;
+        if (match) shown++;
+      });
+      countEl.textContent = shown;
+      emptyEl.style.display = shown === 0 ? 'block' : 'none';
+    }
+
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        buttons.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+        btn.setAttribute('aria-pressed', 'true');
+        apply(btn.getAttribute('data-filter'));
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>
