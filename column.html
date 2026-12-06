@@ -168,6 +168,81 @@
     letter-spacing: 0.03em;
   }
 
+  /* ---------- Feature link box ---------- */
+
+  .feature-link {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding: 26px 28px;
+    text-decoration: none;
+    background:
+      radial-gradient(ellipse at 15% 20%, rgba(155, 107, 214, 0.25), transparent 55%),
+      radial-gradient(ellipse at 90% 90%, rgba(242, 206, 110, 0.12), transparent 50%),
+      var(--navy-mid);
+    border: 1px solid var(--navy-line);
+    border-radius: 4px;
+    transition: border-color 0.25s ease, transform 0.25s ease;
+  }
+
+  .feature-link:hover {
+    border-color: var(--purple);
+    transform: translateY(-2px);
+  }
+
+  .feature-link:focus-visible {
+    outline: 2px solid var(--purple);
+    outline-offset: 3px;
+  }
+
+  .feature-link .feature-icon {
+    flex-shrink: 0;
+    width: 56px;
+    height: 56px;
+    display: grid;
+    place-items: center;
+    font-size: 1.6rem;
+    color: var(--yellow);
+    background: rgba(155, 107, 214, 0.14);
+    border: 1px solid var(--navy-line);
+    border-radius: 3px;
+  }
+
+  .feature-link .feature-text { flex: 1; min-width: 0; }
+
+  .feature-link .feature-tag {
+    font-size: 0.72rem;
+    color: var(--yellow);
+    letter-spacing: 0.1em;
+    margin: 0;
+  }
+
+  .feature-link .feature-title {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin: 2px 0 0;
+    color: var(--text-light);
+  }
+
+  .feature-link .feature-desc {
+    margin: 4px 0 0;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+
+  .feature-link .feature-arrow {
+    flex-shrink: 0;
+    font-size: 1.4rem;
+    color: var(--text-muted);
+    transition: color 0.25s ease, transform 0.25s ease;
+  }
+
+  .feature-link:hover .feature-arrow {
+    color: var(--yellow);
+    transform: translateX(3px);
+  }
+
   /* ---------- Works grid (manga / illustration / 4koma) ---------- */
 
   .works {
@@ -400,6 +475,7 @@
     .block { padding: 16px 20px 48px; }
     .works { grid-template-columns: repeat(2, 1fr); gap: 16px; }
     .essay summary { grid-template-columns: 1fr; }
+    .feature-link { padding: 20px 18px; gap: 16px; }
     .footer-meta { flex-direction: column; }
   }
 
@@ -429,6 +505,24 @@
     <h1>星々の余白</h1>
     <p>天文学から生まれた漫画やイラスト、四コマ、そして小さなエッセイ。</p>
   </div>
+</section>
+
+<!-- ===== 特集ページへのリンク ===== -->
+<section class="block" style="padding-bottom: 24px;">
+  <div class="block-head">
+    <span class="tag">FEATURE</span>
+    <h2>特集ページ</h2>
+  </div>
+
+  <a class="feature-link" href="report1.html">
+    <div class="feature-icon" aria-hidden="true">✦</div>
+    <div class="feature-text">
+      <p class="feature-tag">REPORT 1</p>
+      <p class="feature-title">星座一覧メモ</p>
+      <p class="feature-desc">星座の名前・見える季節・解説をまとめたメモ。</p>
+    </div>
+    <span class="feature-arrow" aria-hidden="true">›</span>
+  </a>
 </section>
 
 <!-- ===== 漫画・イラスト・四コマ ===== -->
